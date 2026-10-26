@@ -1,20 +1,12 @@
-buildscript {
-    repositories {
-        google()
-        jcenter()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.7.3'
-    }
+plugins {
+    alias(libs.plugins.android.application)
 }
 
-apply plugin: 'com.android.application'
-
 android {
-    compileSdk 35
-    ndkVersion '25.1.8937393'
+    compileSdk = 37
+    ndkVersion = "30.0.16248370"
 
-    namespace 'com.android.inputmethod.latin'
+    namespace = 'com.android.inputmethod.latin'
 
     // Required if using classes in android.test.runner
     useLibrary 'android.test.runner'
@@ -26,39 +18,37 @@ android {
     useLibrary 'android.test.mock'
 
     defaultConfig {
-        minSdkVersion 30
-        targetSdkVersion 34
-        versionName "1.0"
+        minSdk = 30
+        targetSdk = 34
+        versionName = "1.0"
 
-        applicationId 'com.android.inputmethod.latin'
-        testApplicationId 'com.android.inputmethod.latin.tests'
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        applicationId = 'com.android.inputmethod.latin'
+        testApplicationId = 'com.android.inputmethod.latin.tests'
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = false
 
-        signingConfig signingConfigs.debug
+        signingConfig = signingConfigs.debug
     }
 
     signingConfigs {
         debug {
-            storeFile file("java/shared.keystore")
+            storeFile = file("java/shared.keystore")
         }
     }
 
     buildTypes {
         debug {
-            minifyEnabled false
+            minifyEnabled = false
         }
         release {
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard.flags'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard.flags'
         }
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
-
-    flavorDimensions "default"
 
     sourceSets {
         main {
@@ -81,33 +71,30 @@ android {
         }
     }
     androidResources {
-        noCompress 'dict'
+        noCompress.add('dict')
     }
     lint {
-        checkReleaseBuilds false
+        checkReleaseBuilds = false
     }
 }
 
 repositories {
-    maven { url "../../../prebuilts/fullsdk-darwin/extras/android/m2repository" }
-    maven { url "../../../prebuilts/fullsdk-linux/extras/android/m2repository" }
+    maven { url = "../../../prebuilts/fullsdk-darwin/extras/android/m2repository" }
+    maven { url = "../../../prebuilts/fullsdk-linux/extras/android/m2repository" }
     mavenCentral()
     google()
-    jcenter()
 }
 
 dependencies {
-    implementation 'com.google.code.findbugs:jsr305:3.0.2'
-    implementation 'androidx.viewpager2:viewpager2:1.0.0'
-    implementation 'com.google.android.material:material:1.14.0-alpha09'
-    implementation 'androidx.preference:preference:1.2.1'
+    implementation libs.jsr305
+    implementation libs.androidx.viewpager2
+    implementation libs.material
+    implementation libs.androidx.preference
 
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation "org.mockito:mockito-core:1.9.5"
-    androidTestImplementation 'com.google.dexmaker:dexmaker:1.2'
-    androidTestImplementation 'com.google.dexmaker:dexmaker-mockito:1.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
-    androidTestImplementation 'androidx.test:rules:1.1.1'
-    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
-    androidTestImplementation 'androidx.annotation:annotation:1.0.0'
+    testImplementation libs.junit
+    androidTestImplementation libs.mockito.android
+    androidTestImplementation libs.androidx.test.ext.junit
+    androidTestImplementation libs.androidx.test.rules
+    androidTestImplementation libs.androidx.test.uiautomator
+    androidTestImplementation libs.androidx.annotation
 }
