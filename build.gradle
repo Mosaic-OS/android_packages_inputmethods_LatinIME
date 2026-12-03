@@ -19,7 +19,7 @@ android {
 
     defaultConfig {
         minSdk = 30
-        targetSdk = 34
+        targetSdk = 37
         versionName = "1.0"
 
         applicationId = 'com.android.inputmethod.latin'
