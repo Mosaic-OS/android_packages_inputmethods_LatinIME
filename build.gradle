@@ -90,6 +90,7 @@ dependencies {
     implementation libs.androidx.viewpager2
     implementation libs.material
     implementation libs.androidx.preference
+    implementation libs.androidx.autofill
 
     testImplementation libs.junit
     androidTestImplementation libs.mockito.android
